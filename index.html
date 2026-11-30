@@ -1546,7 +1546,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="eyebrow eyebrow-ic reveal"><svg width="15" height="15" aria-hidden="true"><use href="#medalha"/></svg>Sua loja pode ir mais longe</span>
       <h2 class="reveal" style="--rd:.08s">Sua loja vende, mas você sente que poderia estar <b>faturando muito mais?</b></h2>
       <p class="lead reveal" style="--rd:.16s">Anúncios sem resultado, preços mal definidos e falta de estratégia
-      podem estar limitando seu crescimento. Descubra como a Áquila ajuda a <strong>destravar sua operação</strong>.</p>
+      podem estar limitando seu crescimento. Descubra como a Aquila ajuda a <strong>destravar sua operação</strong>.</p>
       <div class="reveal" style="--rd:.24s">
         <button class="btn" data-form data-cta="apresentacao">Quero minha análise gratuita</button>
       </div>
@@ -2016,7 +2016,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="head reveal">
       <span class="eyebrow">Depoimentos reais</span>
       <h2>O que os nossos clientes dizem <b>sobre a operação.</b></h2>
-      <p class="lead">Mensagens reais e resultados reais de quem confiou na Áquila para crescer dentro dos marketplaces.</p>
+      <p class="lead">Mensagens reais e resultados reais de quem confiou na Aquila para crescer dentro dos marketplaces.</p>
     </div>
 
     <div class="dep-grid">
@@ -2600,6 +2600,21 @@ function enviar(){
   // Isca anti-robô preenchida: o WhatsApp abre igual (robô não conversa no
   // WhatsApp), mas não conta como lead no anúncio nem vai para o CRM.
   if(document.getElementById('campo_hp').value !== '') return;
+
+  // O clique do anúncio vai para o CRM já, sem esperar a verificação da Cloudflare: no celular a pessoa
+  // já está no WhatsApp e a página fica parada no fundo, e o lead chegava só pela mensagem, sem o clique
+  // do Google. O CRM guarda pelo telefone e junta ao contato quando a mensagem do WhatsApp chega.
+  if(dig.length >= 10 && (clique.gclid || clique.gbraid || clique.wbraid || clique.fbclid || utms.utm_source)){
+    fetch('https://spyeugqfbfxhpmqmwxjv.supabase.co/functions/v1/site-lead',{
+      method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
+      body:JSON.stringify({
+        acao:'clique', phone:dig, page:location.href,
+        gclid:clique.gclid||'', gbraid:clique.gbraid||'', wbraid:clique.wbraid||'', fbclid:clique.fbclid||'', fbc:clique.fbc||'',
+        utm_source:utms.utm_source||'', utm_medium:utms.utm_medium||'', utm_campaign:utms.utm_campaign||'',
+        utm_content:utms.utm_content||'', utm_term:utms.utm_term||''
+      })
+    }).catch(()=>{});
+  }
 
   rastreia('Lead',{faturamento:fat,canal:onde,origem:document.getElementById('origem_cta').value});
 
