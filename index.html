@@ -1430,14 +1430,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="eyebrow">Para lojistas que vendem em marketplace</span>
       <!-- Carrossel: a 1ª frase é fixa; as frases rotativas são os <b class="rot-item">.
            <em> marca as palavras em destaque. Tempo de cada frase: data-intervalo (ms). -->
-      <h1>Sua loja já vende no marketplace.
-        <span class="sr-only">Falta o lucro acompanhar o faturamento.</span>
+      <!-- "heroCanal" troca para "na Shopee", "no Mercado Livre" ou "na Amazon" quando o
+           anúncio manda utm_term com o termo buscado (ver "Título do hero conforme a busca"). -->
+      <h1>Sua loja <span id="heroCanal">no marketplace</span> vende pouco?
+        <span class="sr-only">A gente faz ela vender mais.</span>
         <span class="rot" id="heroRot" data-intervalo="4800" aria-hidden="true">
-          <b class="rot-item is-on">Falta o <em>lucro</em> acompanhar o faturamento.</b>
-          <b class="rot-item">Falta uma <em>equipe especializada</em> na sua conta.</b>
-          <b class="rot-item">Falta <em>estratégia</em> para crescer com consistência.</b>
-          <b class="rot-item">Falta ter mais <em>controle</em> sobre suas margens.</b>
-          <b class="rot-item">Falta uma <em>gestão profissional</em> para escalar.</b>
+          <b class="rot-item is-on">A gente faz ela <em>vender mais</em>.</b>
+          <b class="rot-item">Com <em>anúncios, Ads e preço</em> no ponto certo.</b>
+          <b class="rot-item">E com <em>lucro</em> em cada venda.</b>
         </span>
       </h1>
       <p class="lead">Assessoria especializada em Mercado Livre, Amazon e Shopee. Cuidamos de Ads, margens,
@@ -3107,6 +3107,18 @@ function enviar(){
     i = (i + 1) % itens.length;
     itens[i].classList.add('is-on');
   }, Number(rot.dataset.intervalo) || 4800);
+})();
+
+/* ===== Título do hero conforme a busca ========================= */
+// Se a URL do anúncio trouxer utm_term (ex.: utm_term={keyword} no Google Ads),
+// o título cita o marketplace que a pessoa pesquisou. Sem utm_term, fica "no marketplace".
+(function(){
+  const el = document.getElementById('heroCanal');
+  if(!el) return;
+  const t = (utms.utm_term || '').toLowerCase();
+  if(/shopee/.test(t)) el.textContent = 'na Shopee';
+  else if(/mercado\s*livre|mercadolivre|\bmeli\b/.test(t)) el.textContent = 'no Mercado Livre';
+  else if(/amazon/.test(t)) el.textContent = 'na Amazon';
 })();
 
 /* ===== Animação de entrada ===================================== */
