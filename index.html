@@ -655,6 +655,18 @@ section.light .ilustra{filter:drop-shadow(0 26px 40px rgba(14,26,69,.18))}
   font-size:.78rem;color:var(--muted)}
 .trust li{display:inline-flex;align-items:center;gap:.35rem}
 .trust svg{color:var(--electric-soft);flex:none}
+/* final do formulário: lojista segue para o WhatsApp; quem está começando recebe a oferta da consultoria */
+.form-card.enviado>:not(.form-fim){display:none}
+.form-fim[hidden]{display:none}
+.form-fim h3{font-size:clamp(1.25rem,2.4vw,1.5rem);margin:0 0 .5rem;line-height:1.25}
+.form-fim p{color:var(--muted);font-size:.94rem;margin:0 0 1.1rem;line-height:1.55}
+.form-fim p strong{color:#fff}
+.fim-link{display:block;text-align:center;margin-top:.8rem;font-size:.88rem;color:var(--electric-soft);font-weight:600}
+.fim-alt{display:none}
+.fim-voltar{display:block;margin:1rem auto 0;background:none;border:0;color:var(--muted);font-size:.82rem;
+  text-decoration:underline;cursor:pointer;font-family:var(--f-text)}
+.hero-filtro{margin:.9rem 0 0;font-size:.92rem;line-height:1.5;color:#C9D5F5;max-width:60ch}
+.hero-filtro strong{color:#fff}
 @media(prefers-reduced-motion:reduce){.btn-enviar .spin{animation-duration:2s}}
 
 /* ===== LIGHTBOX DOS PRINTS ====================================== */
@@ -1432,7 +1444,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
            <em> marca as palavras em destaque. Tempo de cada frase: data-intervalo (ms). -->
       <!-- "heroCanal" troca para "na Shopee", "no Mercado Livre" ou "na Amazon" quando o
            anúncio manda utm_term com o termo buscado (ver "Título do hero conforme a busca"). -->
-      <h1>Sua loja <span id="heroCanal">no marketplace</span> vende pouco?
+      <h1>Sua loja já vende <span id="heroCanal">no marketplace</span>?
         <span class="sr-only">A gente faz ela vender mais.</span>
         <span class="rot" id="heroRot" data-intervalo="4800" aria-hidden="true">
           <b class="rot-item is-on">A gente faz ela <em>vender mais</em>.</b>
@@ -1442,6 +1454,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </h1>
       <p class="lead">Assessoria especializada em Mercado Livre, Amazon e Shopee. Cuidamos de Ads, margens,
       precificação, ranqueamento, catálogo e operação — com acompanhamento próximo pelo WhatsApp.</p>
+      <p class="hero-filtro">Para lojas que já faturam a partir de R$ 10 mil por mês. <strong>Não é curso:</strong> a gente cuida da sua operação.</p>
       <div class="hero-cta">
         <button class="btn" data-form data-cta="hero">Quero minha análise gratuita</button>
         <a class="btn btn-ghost" href="#resultados">Ver resultados reais</a>
@@ -1607,7 +1620,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="head reveal">
         <span class="eyebrow">Para quem é</span>
         <h2>Feito para <b>quem vende nos marketplaces.</b></h2>
-        <p class="lead">Do primeiro anúncio a operações acima de R$ 100 mil por mês. Estratégia para cada fase do seu negócio.</p>
+        <p class="lead">Para lojas que já faturam a partir de R$ 10 mil por mês, até operações acima de R$ 100 mil. Estratégia para cada fase da operação.</p>
       </div>
       <img class="pq-foto" src="assets/lojista-apontando.webp" alt=""
            width="1166" height="1349" loading="lazy" decoding="async">
@@ -2181,6 +2194,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <label class="chip"><input type="radio" name="fat" value="Acima de R$ 100 mil"><span>Acima de R$ 100 mil</span></label>
             </div>
             <span class="err">Escolha uma faixa.</span></div>
+          <div class="field" id="cnpjBox"><span class="lbl" id="cnpjLbl">Sua empresa tem CNPJ?</span>
+            <div class="chips" role="radiogroup" aria-labelledby="cnpjLbl">
+              <label class="chip"><input type="radio" name="cnpj" value="Sim"><span>Sim</span></label>
+              <label class="chip"><input type="radio" name="cnpj" value="Não"><span>Não</span></label>
+            </div>
+            <span class="err">Escolha uma opção.</span></div>
           <div class="field"><label for="desafio">Maior desafio hoje <span class="opt">(opcional)</span></label>
             <textarea id="desafio" name="desafio" rows="2" placeholder="Ex.: ACOS alto, anúncio sem ranquear, margem apertada"></textarea></div>
 
@@ -2208,6 +2227,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Resposta em até 2h úteis</li>
             <li><svg width="14" height="14" aria-hidden="true"><use href="#ck"/></svg>Sem compromisso</li>
           </ul>
+          <!-- FINAIS: quem já vende segue para o WhatsApp; quem está começando recebe a oferta da consultoria -->
+          <div class="form-fim" id="fimLojista" hidden>
+            <span class="form-tag"><i aria-hidden="true"></i>Pedido recebido</span>
+            <h3>Pronto<span data-nome></span>! Continue no WhatsApp.</h3>
+            <p>Um especialista da Aquila te chama em até 2h úteis com os próximos passos da sua análise gratuita.</p>
+            <a class="btn btn-block" id="waFim" target="_blank" rel="noopener">Abrir o WhatsApp</a>
+            <button type="button" class="fim-voltar" data-voltar>Corrigir minhas respostas</button>
+          </div>
+          <div class="form-fim" id="fimIniciante" hidden>
+            <span class="form-tag"><i aria-hidden="true"></i>Pedido recebido</span>
+            <h3>Obrigado<span data-nome></span>!</h3>
+            <p>A assessoria é para lojas que já vendem e faturam a partir de R$ 10 mil por mês. Para quem está começando, o caminho é a
+            <strong>Consultoria para começar</strong>: R$ 500 por mês, com especialistas no WhatsApp e 3 reuniões por mês, do zero até as
+            primeiras vendas consistentes.</p>
+            <button type="button" class="btn btn-block" id="btnConsultoria">Quero conhecer a consultoria</button>
+            <a class="fim-link fim-alt" id="consultoriaAlt" target="_blank" rel="noopener">O WhatsApp não abriu? Toque aqui</a>
+            <a class="fim-link" href="#consultoria" id="verConsultoria">Ver como funciona a consultoria</a>
+            <button type="button" class="fim-voltar" data-voltar>Corrigir minhas respostas</button>
+          </div>
         </form>
       </div>
     </div>
@@ -2216,7 +2254,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
          O botão usa o MESMO mecanismo do restante da página
          (data-form data-cta="consultoria" → abreForm): abre o formulário no
          modal e o envio marca "Interesse: Consultoria" na mensagem. -->
-    <div class="cons">
+    <div class="cons" id="consultoria">
       <div class="head mid cons-head reveal">
         <h2>Ainda não vende nos marketplaces? Temos <span class="cons-grad">o caminho</span> para você <span class="cons-grad">começar.</span></h2>
         <p class="lead">Aprenda a estruturar sua operação com orientação especializada, mantendo autonomia para gerenciar seu próprio negócio.</p>
@@ -2287,9 +2325,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <details class="faq"><summary>Tem fidelidade ou multa para sair?</summary>
         <p>Não. Sem fidelidade e sem contrato longo. Você continua porque o trabalho está entregando.</p></details>
       <details class="faq"><summary>Funciona se eu estou começando do zero?</summary>
-        <p>Funciona. Atendemos desde a loja que ainda não vendeu a primeira unidade no canal até operações acima de
-        R$ 100 mil por mês. Começando do zero, o foco é estrutura: cadastro correto, precificação com margem real,
-        primeiros anúncios e reputação desde o primeiro pedido. Para quem ainda não vende em nenhum marketplace, existe a
+        <p>A assessoria é para quem já vende e fatura a partir de R$ 10 mil por mês nos marketplaces: é aí que ela se paga.
+        Para quem está começando ou ainda não vende em nenhum marketplace, existe a
         Consultoria para começar: R$ 500 por mês, com especialistas no WhatsApp e 3 reuniões por mês, do zero até as
         primeiras vendas consistentes.</p></details>
       <details class="faq"><summary>Quais marketplaces vocês atendem?</summary>
@@ -2444,8 +2481,10 @@ const linkWhats = t => 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURICompon
 });
 
 /* ===== Rastreio (Meta Pixel / GA4 / dataLayer) ================= */
+// eventos padrão do Meta; os outros (ClickCTA, LeadIniciante...) vão como personalizados
+const EVENTOS_META = ['Lead','Contact','ViewContent','CompleteRegistration','Schedule','SubmitApplication','Search','Subscribe'];
 function rastreia(ev,dados){
-  try{ if(typeof fbq==='function') fbq('track',ev,dados||{}); }catch(e){}
+  try{ if(typeof fbq==='function') fbq(EVENTOS_META.includes(ev)?'track':'trackCustom',ev,dados||{}); }catch(e){}
   try{ if(typeof gtag==='function') gtag('event',ev,dados||{}); }catch(e){}
   try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push(Object.assign({event:ev},dados||{})); }catch(e){}
 }
@@ -2557,6 +2596,7 @@ form.addEventListener('submit',function(e){
   ok = marca(negocio, negocio.value.trim().length>=2) && ok;
   ok = marca(document.getElementById('ondeBox'), escolhido('onde')!=='') && ok;
   ok = marca(document.getElementById('fatBox'), escolhido('fat')!=='') && ok;
+  ok = marca(document.getElementById('cnpjBox'), escolhido('cnpj')!=='') && ok;
   document.getElementById('humanoErr').style.display = humano.checked ? 'none':'block';
   ok = humano.checked && ok;
   if(!ok){ const p = form.querySelector('.invalid input') || (humano.checked?null:humano); if(p) p.focus(); return; }
@@ -2566,18 +2606,60 @@ form.addEventListener('submit',function(e){
   enviar();
 });
 
+/* ===== Perfil do lead =========================================
+   qualificado: vende em marketplace e fatura a partir de R$ 10 mil/mês. Só ele dispara o evento "Lead",
+                que no Gerenciador de tags é a conversão do Google Ads "[AQL] | FORMULÁRIO LP" (e o Lead do Meta).
+   lojista:     já vende, abaixo disso (ou fatura fora dos marketplaces): segue para o WhatsApp, sem conversão.
+   iniciante:   "Começando do zero" (ou ainda não vende e fatura até R$ 10 mil): recebe a oferta da consultoria.
+   Para mudar o mínimo, troque FAT_QUALIFICADO. */
+const FAT_QUALIFICADO = ['R$ 10 mil a R$ 50 mil','R$ 50 mil a R$ 100 mil','Acima de R$ 100 mil'];
+function perfilDoLead(onde, fat){
+  if(fat === 'Começando do zero' || (onde === 'Ainda não vendo' && fat === 'Até R$ 10 mil')) return 'iniciante';
+  if(onde !== 'Ainda não vendo' && FAT_QUALIFICADO.includes(fat)) return 'qualificado';
+  return 'lojista';
+}
+const ROTULO_PERFIL = {qualificado:'lojista a partir de R$ 10 mil/mês', lojista:'lojista abaixo de R$ 10 mil/mês ou fora dos marketplaces', iniciante:'começando (recebeu a oferta da consultoria)'};
+let linhasConsultoria = [];
+function mostraFim(id, nome){
+  ['fimLojista','fimIniciante'].forEach(f=>{ document.getElementById(f).hidden = f !== id; });
+  const primeiro = (nome || '').trim().split(/\s+/)[0] || '';
+  form.querySelectorAll('[data-nome]').forEach(el=>{ el.textContent = primeiro ? ', '+primeiro : ''; });
+  form.classList.add('enviado');
+  document.getElementById(id).scrollIntoView({block:'nearest'});
+}
+form.querySelectorAll('[data-voltar]').forEach(b=>b.addEventListener('click',()=>{
+  form.classList.remove('enviado');
+  ['fimLojista','fimIniciante'].forEach(f=>{ document.getElementById(f).hidden = true; });
+  botao(false);
+}));
+document.getElementById('btnConsultoria').addEventListener('click',()=>{
+  const link = linkWhats(linhasConsultoria.join('\n'));
+  rastreia('ConsultoriaWhatsApp',{origem:'final-do-formulario'});
+  window.open(link,'_blank','noopener');
+  const a = document.getElementById('consultoriaAlt'); a.href = link; a.style.display = 'block';
+});
+document.getElementById('verConsultoria').addEventListener('click',e=>{
+  e.preventDefault();
+  if(modal.open) fechaForm();
+  const alvo = document.getElementById('consultoria');
+  if(alvo) alvo.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
 function enviar(){
   const nome=document.getElementById('nome'), zap=document.getElementById('zap'),
         negocio=document.getElementById('negocio'), desafio=document.getElementById('desafio');
   const onde = escolhido('onde'), fat = escolhido('fat');
   const mail = document.getElementById('email').value.trim().toLowerCase();
+  const cnpj = escolhido('cnpj');
+  const perfil = perfilDoLead(onde, fat);
+  const querConsultoria = document.getElementById('origem_cta').value === 'consultoria';
   const dig = zap.value.replace(/\D/g,'');
 
   const linhas = ['Olá! Quero minha análise gratuita da Aquila.','',
     'Nome: '+nome.value.trim(), 'WhatsApp: '+zap.value.trim(),
     ...(mail ? ['E-mail: '+mail] : []),
     'Negócio/produto: '+negocio.value.trim(), 'Onde vende: '+onde,
-    'Faturamento mensal: '+fat];
+    'Faturamento mensal: '+fat, 'CNPJ: '+cnpj];
   if(desafio.value.trim()) linhas.push('Maior desafio: '+desafio.value.trim());
   const origem = UTM.map(k=>utms[k]?k+'='+utms[k]:'').filter(Boolean).join(' | ');
   if(origem) linhas.push('', 'Origem: '+origem);
@@ -2585,18 +2667,20 @@ function enviar(){
   if(document.getElementById('origem_cta').value === 'consultoria') linhas.push('Interesse: Consultoria para começar (R$ 500/mês)');
   if(parceiro) linhas.push('Indicação: '+parceiro);
 
-  // 1º o WhatsApp, ainda dentro do clique (depois de uma espera o navegador bloqueia)
+  // Dois finais. Quem já vende segue para o WhatsApp, que abre já, ainda dentro do clique (depois de uma
+  // espera o navegador bloqueia). Quem está começando vê a oferta da consultoria e só abre o WhatsApp se
+  // quiser. Quem chegou pelo botão da consultoria já pediu a conversa: vai direto.
   const link = linkWhats(linhas.join('\n'));
-  const alt = document.getElementById('waAlt');
-  alt.href = link;
-  window.open(link,'_blank','noopener');
-  // com noopener o navegador não conta se a janela abriu: o link fica à mão
-  alt.style.display = 'block';
-  botao(false,'Pronto! Continue no WhatsApp');
-  setTimeout(()=>{
-    botao(false); form.reset();
-    UTM.forEach(k=>{const c=document.getElementById(k); if(c) c.value=utms[k];});
-  },8000);
+  linhasConsultoria = querConsultoria ? linhas : linhas.concat(['Interesse: Consultoria para começar (R$ 500/mês)']);
+  botao(false);
+  if(perfil !== 'iniciante' || querConsultoria){
+    document.getElementById('waAlt').href = link;
+    document.getElementById('waFim').href = link;
+    window.open(link,'_blank','noopener');
+    mostraFim('fimLojista', nome.value);
+  } else {
+    mostraFim('fimIniciante', nome.value);
+  }
 
   // Isca anti-robô preenchida: o WhatsApp abre igual (robô não conversa no
   // WhatsApp), mas não conta como lead no anúncio nem vai para o CRM.
@@ -2617,7 +2701,10 @@ function enviar(){
     }).catch(()=>{});
   }
 
-  rastreia('Lead',{faturamento:fat,canal:onde,origem:document.getElementById('origem_cta').value});
+  // a conversão do Google Ads (evento "Lead" no Gerenciador de tags) só conta lojista a partir de R$ 10 mil,
+  // para o Google aprender a buscar esse público e não quem está começando
+  rastreia(perfil === 'qualificado' ? 'Lead' : perfil === 'lojista' ? 'LeadLojista' : 'LeadIniciante',
+    {faturamento:fat, canal:onde, cnpj:cnpj, perfil:perfil, origem:document.getElementById('origem_cta').value});
 
   // Envia o lead para o CRM sem esperar a resposta; keepalive garante o envio
   // mesmo com a página indo para segundo plano. O CRM só aceita com a
@@ -2625,6 +2712,7 @@ function enviar(){
   // terminar; se nunca terminar, o lead chega pela mensagem do WhatsApp.
   const extras = ['Faturamento: '+fat, 'Canal: '+onde];
   if(desafio.value.trim()) extras.push('Maior desafio: '+desafio.value.trim());
+  extras.push('CNPJ: '+cnpj, 'Perfil: '+ROTULO_PERFIL[perfil]);
   extras.push('Botão: '+(document.getElementById('origem_cta').value || '-'));
   if(utms.utm_content) extras.push('utm_content: '+utms.utm_content);
   if(utms.utm_term) extras.push('utm_term: '+utms.utm_term);
@@ -2637,6 +2725,7 @@ function enviar(){
     utm_content:utms.utm_content||'', utm_term:utms.utm_term||'',
     gclid:clique.gclid||'', gbraid:clique.gbraid||'', wbraid:clique.wbraid||'', fbclid:clique.fbclid||'', fbc:clique.fbc||'',
     parceiro:parceiro||'',
+    perfil:perfil, cnpj:cnpj,
     website:''                         // isca anti-robô do CRM: sempre vazio
   };
   TS.pendente = token => fetch('https://spyeugqfbfxhpmqmwxjv.supabase.co/functions/v1/site-lead',{
